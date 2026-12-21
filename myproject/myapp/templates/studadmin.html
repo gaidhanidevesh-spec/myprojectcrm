@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+    <div class="card shadow-lg border-0 rounded-4 mb-4">
+
+        <div class="card-header bg-primary text-white rounded-top-4 d-flex justify-content-between align-items-center">
+
+            <h3 class="mb-0">
+                <i class="bi bi-people-fill"></i>
+                Student Management
+            </h3>
+
+            <a href="{% url 'studentpage' %}" class="btn btn-light">
+                <i class="bi bi-plus-circle"></i>
+                Add Student
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- Search -->
+            <div class="row mb-3">
+
+                <div class="col-md-4">
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="🔍 Search Student">
+
+                </div>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Qualification</th>
+
+                            <th>Email</th>
+
+                            <th>Course</th>
+
+                            <th>Fees</th>
+
+                            <th>Mobile</th>
+
+                            <th>Location</th>
+
+                            <th class="text-center">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for i in student %}
+
+                    <tr>
+
+                        <td>{{ i.id }}</td>
+
+                        <td>
+
+                            <strong>{{ i.Name }}</strong>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-info">
+
+                                {{ i.Qualification }}
+
+                            </span>
+
+                        </td>
+
+                        <td>{{ i.Email }}</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                {{ i.Course }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            ₹ {{ i.FeesRange }}
+
+                        </td>
+
+                        <td>{{ i.MobileNumber }}</td>
+
+                        <td>{{ i.Location }}</td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'update' i.id %}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-pencil-square"></i>
+
+                            </a>
+
+                            <a href="{% url 'delete' i.id %}"
+                               class="btn btn-danger btn-sm">
+
+                                <i class="bi bi-trash"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="9" class="text-center text-muted">
+
+                            No Student Records Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

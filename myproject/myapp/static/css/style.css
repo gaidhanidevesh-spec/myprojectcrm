@@ -1,0 +1,93 @@
+form{
+  border:1px solid black;
+  text-align: center;
+  width:auto;
+  height:auto;
+  margin: 45px;
+}
+input[type="text"]{
+  border:0px;
+  border-bottom:1px solid black;
+}
+input[type="email"]{
+  border:0px;
+  border-bottom:1px solid black;
+}
+.txt{
+  position: relative;
+  left:70px;
+  top:12px;
+  font-family: cursive;
+  font-size:24px;
+}
+
+
+/* ===== Teacher CRM Page ===== */
+
+.teacher-header {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+}
+
+.teacher-table {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.teacher-table thead {
+    background: #0f172a;
+    color: #fff;
+}
+
+.teacher-table th {
+    font-weight: 600;
+    padding: 16px;
+    border: none;
+}
+
+.teacher-table td {
+    padding: 16px;
+    vertical-align: middle;
+    border-color: #eef2ff;
+}
+
+.teacher-table tbody tr {
+    transition: all .25s ease;
+}
+
+.teacher-table tbody tr:hover {
+    background: #f8fbff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+.teacher-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dbeafe;
+}
+
+.btn-group .btn {
+    padding: 6px 12px;
+}
+
+.input-group-text {
+    border-radius: 12px 0 0 12px;
+}
+
+.form-control {
+    border-radius: 0 12px 12px 0;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    .teacher-avatar {
+        width: 46px;
+        height: 46px;
+    }
+}
+

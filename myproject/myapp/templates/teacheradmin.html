@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header Card -->
+    <div class="card shadow-lg border-0 rounded-4 mb-4">
+
+        <div class="card-header teacher-header text-white rounded-top-4 d-flex justify-content-between align-items-center">
+
+            <div>
+                <h3 class="mb-0 fw-bold">
+                    <i class="bi bi-person-workspace me-2"></i>
+                    Teacher Management
+                </h3>
+                <small class="opacity-75">Manage trainer profiles, resumes, and courses</small>
+            </div>
+
+            <a href="{% url 'teacherpage' %}" class="btn btn-light fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i> Add Teacher
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- Top Bar -->
+            <div class="row align-items-center mb-4 g-3">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-secondary"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" placeholder="Search teacher by name, course, or email">
+                    </div>
+                </div>
+
+                <div class="col-md-7 text-md-end">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle p-2">
+                        Total Teachers: {{ teacher|length }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table align-middle teacher-table">
+
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Qualification</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Per Hour</th>
+                            <th>Mobile</th>
+                            <th>Location</th>
+                            <th>Resume</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for i in teacher %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ i.Upload_Photo.url }}" class="teacher-avatar me-3" width="100px" height="100px">
+                                    <div>
+                                        <div class="fw-semibold text-dark">{{ i.Name }}</div>
+                                        <small class="text-muted">Trainer ID: #{{ i.id }}</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info-subtle text-info border border-info-subtle">
+                                    {{ i.Degree }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="mailto:{{ i.Email }}" class="text-decoration-none">
+                                    {{ i.Email }}
+                                </a>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    {{ i.Course }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>₹{{ i.PerHour }}</strong>
+                            </td>
+
+                            <td>{{ i.Mobile }}</td>
+                            <td>{{ i.Location }}</td>
+
+                            <td>
+                                <a href="{{ i.Resume.url }}" target="_blank" class="btn btn-outline-danger btn-sm rounded-pill">
+                                    <i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF
+                                </a>
+                            </td>
+
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a href="{% url 't_update' i.id %}" class="btn btn-warning btn-sm rounded-start-pill" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <a href="{% url 't_delete' i.id %}" class="btn btn-danger btn-sm rounded-end-pill" title="Delete">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5">
+                                <i class="bi bi-people fs-1 text-muted d-block mb-2"></i>
+                                <h5 class="text-muted">No Teacher Records Found</h5>
+                                <p class="text-muted mb-0">Add a new teacher to get started.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
